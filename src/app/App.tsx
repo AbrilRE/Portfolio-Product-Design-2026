@@ -35,6 +35,15 @@ import WiFrAud from "../imports/Selected Projects/HM/Wireframes/Audit.png";
 import WiFrHot from "../imports/Selected Projects/HM/Wireframes/Hotels.png";
 import WiFrHot2 from "../imports/Selected Projects/HM/Wireframes/Hotels2.png";
 
+// ─── Dox ─────────────
+import SelectProBgDOX from "../imports/Selected Projects/DOXBackground.png";
+import SelectProBgDOXMobile from "../imports/Selected Projects/DOXBackgroundMobile.png";
+import ProtoDOX from "../imports/Selected Projects/DOX/Prototype.png";
+// ─── DS ─────────────
+import SelectProBgDS from "../imports/Selected Projects/DSBackground.png";
+import SelectProBgDSMobile from "../imports/Selected Projects/DSBackgroundMobile.png";
+import ProtoDS from "../imports/Selected Projects/DS/Prototype.png";
+
 // ─── Clients ─────────────
 import imgClientXID from "../imports/Clients/XID.png";
 import imgClientDOX from "../imports/Clients/DOX.png";
@@ -669,7 +678,7 @@ export default function App() {
                   {/* Pïll */} 
                   <div className="self-start bg-[#BEA4EA]/10 px-[10px] py-[4px] rounded-[54px]">
                     <span className="font-semibold text-[#BEA4EA] text-[12px] md:text-[14px] tracking-[-0.7px] opacity-80">
-                      {lang === "en" ? "AI DOCUMENTATION TOOL" : "HERRAMIENTA DE DOCUMENTACIÓN CON IA"}
+                      {lang === "en" ? "HOTEL MANAGEMENT PLATFORM" : "PLATAFORMA DE GESTIÓN HOTELERA"}
                     </span>
                   </div>
                   {/* Info */} 
@@ -1111,43 +1120,53 @@ export default function App() {
             {/* ── AI DOC OVERVIEW ── */}
             {activeProject === "ai-doc" && activeTab === "overview" && (
               <>
-                <img
-                  src={imgOverviewAiDoc}
-                  alt=""
-                  className="absolute bottom-0 sm:bottom-auto top-auto sm:top-0 right-0 h-full w-auto max-w-[62%] sm:max-w-[28%] object-contain object-right-bottom sm:object-right-top pointer-events-none"
-                />
-                <div className="flex flex-col gap-3">
-                  <div className="self-start bg-[rgba(87,49,237,0.05)] px-[10px] py-[4px] rounded-[54px]">
-                    <span className="font-semibold text-[#4425d5] text-[12px] md:text-[14px] tracking-[-0.7px] opacity-80">
-                      {tx.aiDocBadge}
+              {/* Background */}
+              <img class="absolute top-0 right-0 w-full h-full pointer-events-none z-0" src={SelectProBgDOX} >
+              </img>
+
+              {/* MOBILE Background */}
+              <img class="sm:hidden top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBgDOXMobile} >
+              </img>
+                
+                <div className="flex flex-col gap-3 z-10">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    01 / Overview
+                    </p>
+                  {/* Pïll */} 
+                  <div className="self-start bg-[#BEA4EA]/10 px-[10px] py-[4px] rounded-[54px]">
+                    <span className="font-semibold text-[#BEA4EA] text-[12px] md:text-[14px] tracking-[-0.7px] opacity-80">
+                      {lang === "en" ? "AI DOCUMENTATION TOOL" : "HERRAMIENTA DE DOCUMENTACIÓN CON IA"}
                     </span>
                   </div>
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8] max-w-[600px]">
-                    {tx.aiDocHeading}
+                  {/* Info */} 
+                  <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9] max-w-[570px]">
+                    {lang === "en" ? "Transforming code changes into actionable documentation through AI." : "Transformar cambios en el código en documentación práctica mediante IA."}
                   </p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px] max-w-[600px]">
-                    {tx.aiDocDesc}
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] max-w-[570px]">
+                    {lang === "en"
+                      ? "An AI-powered documentation platform designed to help engineering teams generate and maintain technical documentation."
+                      : "Una plataforma de documentación basada en IA, diseñada para ayudar a los equipos de ingeniería a generar y mantener documentación técnica."}
                   </p>
+
                 </div>
-                <div className="flex flex-col sm:flex-row justify-between items-start gap-6 sm:gap-0">
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{tx.challengeTitle}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">{tx.challengeDesc}</p>
+
+                {/* CARD */}
+                <div className="lg:bottom-15 md:bottom-8 bottom-8 absolute flex flex-row items-center gap-8 sm:gap-7 z-10 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] w-[365px]">
+                   {/* Sparkle */}   
+                  <div className="h-[25px] w-[25px] relative">
+                    <img className="h-[25px] w-[25px] absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
                   </div>
-                  <svg className="hidden sm:block shrink-0 mx-6" width="1" height="116" viewBox="0 0 1 116" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.5 0V115.098" stroke="#EFEEF3"/>
-                  </svg>
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{tx.roleTitle}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">{tx.roleDesc}</p>
+                    {/* Info */}   
+                  <div className="flex flex-col">
+                    <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">{lang === "en" ? "Design Goal" : "Objetivo de diseño"}</p>
+                    <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                      {lang === "en"
+                        ? "Simplify documentation workflows and make technical knowledge easier to create, access, and maintain."
+                        : "Simplifica los flujos de trabajo de documentación y haz que el conocimiento técnico sea más fácil de crear, consultar y mantener."}
+                    </p>
                   </div>
-                  <svg className="hidden sm:block shrink-0 mx-6" width="1" height="116" viewBox="0 0 1 116" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.5 0V115.098" stroke="#EFEEF3"/>
-                  </svg>
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{tx.goalTitle}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">{tx.goalDesc}</p>
-                  </div>
+
                 </div>
               </>
             )}
@@ -1155,123 +1174,399 @@ export default function App() {
             {/* ── AI DOC CONTEXT & CHALLENGE ── */}
             {activeProject === "ai-doc" && activeTab === "context" && (
               <>
-                <div className="flex flex-col gap-3">
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8] max-w-[700px]">
+              {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg2} >
+              </img>
+
+              <div className="flex flex-col gap-3 z-10 sm:w-[1105px]">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    02 /  Context & Challenge
+                  </p>
+                  {/* Info */} 
+                 <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9]">
+                    {lang === "en" ? "AI-assisted workflows accessible and reliable." : "Flujos de trabajo asistidos por IA, accesibles y fiables."}
+                  </p>
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] ">
                     {lang === "en"
-                      ? "This project focused on simplifying the documentation process for development teams"
-                      : "Este proyecto se centró en simplificar el proceso de documentación para equipos de desarrollo"}
+                      ? "As software projects evolve, keeping technical documentation accurate and up to date becomes increasingly challenging. Manual processes can be time-consuming, inconsistent, and difficult to maintain."
+                      : "A medida que los proyectos de software evolucionan, mantener la documentación técnica precisa y actualizada resulta cada vez más complejo. Los procesos manuales pueden consumir mucho tiempo, ser inconsistentes y difíciles de mantener."}
                   </p>
-                  <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42]">
-                    {lang === "en" ? "Through AI-powered automation." : "A través de automatización impulsada por IA."}
-                  </p>
+              </div>
+
+              {/* Container */}
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-24 items-center justify-center z-10">
+
+                {/* Container */}
+                <div className="flex flex-col gap-5 items-center w-[260px] z-10">    
+                  
+                    {/* CARD */}
+                    <div className="flex justify-center bg-[#FFFFFF]/5 p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#FFFFFF] tracking-[-0.8px]">
+                          {lang === "en" ? "Manual documentation " : "Documentación manual"}
+                        </p>
+                    </div>
+
+                    {/* ARROW */}
+                    <div class="size-[24px] rotate-180">
+                          <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                            <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                          </svg>
+                    </div>
+                    
+                  {/* CARD */}
+                    <div className="flex justify-center bg-[#FFFFFF]/5 p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#FFFFFF] tracking-[-0.8px]">
+                          {lang === "en" ? "Fragmented information" : "Información fragmentada"}
+                        </p>
+                    </div>
+
+                    {/* ARROW */}
+                    <div class="size-[24px] rotate-180">
+                          <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                            <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                          </svg>
+                    </div>
+
+                    {/* CARD */}
+                    <div className="flex justify-center bg-[#FFFFFF]/5 p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#FFFFFF] tracking-[-0.8px]">
+                          {lang === "en" ? "Outdated documentation" : "Documentación desactualizada"}
+                        </p>
+                    </div>
+
                 </div>
-                <div className="flex flex-row justify-between items-start">
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Context" : "Contexto"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "As software products evolve, maintaining accurate documentation becomes increasingly difficult. Teams often prioritize development tasks over documentation, leading to knowledge gaps, onboarding challenges, and outdated technical resources."
-                        : "A medida que los productos de software evolucionan, mantener una documentación precisa se vuelve cada vez más difícil. Los equipos suelen priorizar las tareas de desarrollo sobre la documentación, lo que genera brechas de conocimiento, desafíos de incorporación y recursos técnicos desactualizados."}
-                    </p>
-                  </div>
-                    <svg className="shrink-0 mx-6" width="1" height="150" viewBox="0 0 1 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M0.5 0V149.333" stroke="#EFEEF3"/>
-                    </svg>
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Challenge" : "Desafío"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "The challenge was to create an experience that could integrate naturally into existing development workflows while making documentation generation fast, reliable, and accessible to both technical and non-technical stakeholders."
-                        : "El desafío era crear una experiencia que pudiera integrarse de forma natural en los flujos de trabajo de desarrollo existentes, haciendo que la generación de documentación sea rápida, confiable y accesible tanto para partes interesadas técnicas como no técnicas."}
-                    </p>
-                  </div>
+
+                {/* ARROW */}
+                <div class="size-[48px] rotate-180 sm:rotate-90">
+                  <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                    <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                  </svg>
                 </div>
+
+                {/* Container */}
+                <div className="flex flex-col gap-5 items-center w-[260px] z-10">    
+                  
+                    {/* CARD */}
+                    <div className="flex justify-center bg-[#BEA4EA] p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#171C39] tracking-[-0.8px]">
+                          {lang === "en" ? "AI-assisted workflow" : "Flujo de trabajo asistido por IA"}
+                        </p>
+                    </div>
+
+                    {/* ARROW */}
+                    <div class="size-[24px] rotate-180">
+                          <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                            <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                          </svg>
+                    </div>
+                    
+                  {/* CARD */}
+                    <div className="flex justify-center bg-[#BEA4EA] p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#171C39] tracking-[-0.8px]">
+                          {lang === "en" ? "Structured information" : "Información estructurada"}
+                        </p>
+                    </div>
+
+                    {/* ARROW */}
+                    <div class="size-[24px] rotate-180">
+                          <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                            <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                          </svg>
+                    </div>
+
+                    {/* CARD */}
+                    <div className="flex justify-center bg-[#BEA4EA] p-[16px] rounded-[24px] w-[250px]">
+                        {/* Info */}   
+                        <p className="font-semibold text-[18px] text-[#171C39] tracking-[-0.8px]">
+                          {lang === "en" ? "Generated documentation." : "Documentación generada."}
+                        </p>
+                    </div>
+
+                </div>
+
+              </div>
               </>
             )}
 
             {/* ── AI DOC PROCESS ── */}
             {activeProject === "ai-doc" && activeTab === "process" && (
               <>
-                <div>
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[54px] md:text-[60px] lg:text-[72px] text-black tracking-[-1.08px] leading-[0.8]">
-                    {lang === "en" ? "Process" : "Proceso"}
+                {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg3} >
+              </img>
+
+              <div className="flex flex-col gap-3 z-10 sm:w-[905px]">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    03 /  Process
+                  </p>
+                  {/* Info */} 
+                 <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9]">
+                    {lang === "en" ? "From product definition to platform experience." : "Desde la definición del producto hasta la experiencia en la plataforma."}
+                  </p>
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] ">
+                    {lang === "en"
+                      ? "The process focused on understanding the product's needs, establishing it’s visual foundation, and translating both into a cohesive platform experience."
+                      : "El proceso se centró en comprender las necesidades del producto, establecer su base visual y traducir ambos aspectos en una experiencia de plataforma coherente."}
+                  </p>
+              </div>
+
+              {/* Steper Container */}
+              <div className="hidden sm:flex flex-col z-10 h-[15px]">    
+                {/* Line */}   
+                <div className="h-[2px] w-full relative">
+                      <img className="inset-0 max-w-none object-cover size-full" src={svgLineStep}/>
+                </div>
+                {/* Steps */}
+                <div className="-top-5 relative flex flex-row justify-between z-10 mx-[160px]">
+                  {/* Step */} 
+                  <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                    1
+                  </p>
+                  {/* Step */} 
+                  <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                    2
+                  </p>
+                  {/* Step */} 
+                  <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                    3
                   </p>
                 </div>
-                <div className="flex flex-row justify-between items-start">
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Beginning" : "Inicio"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "The design process began with understanding how engineering teams currently manage documentation and identifying the friction points within their existing workflows."
-                        : "El proceso de diseño comenzó por comprender cómo los equipos de ingeniería gestionan actualmente la documentación e identificar los puntos de fricción dentro de sus flujos de trabajo existentes."}
-                    </p>
-                  </div>
-                  <svg className="shrink-0 mx-6" width="1" height="150" viewBox="0 0 1 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.5 0V149.434" stroke="#EFEEF3"/>
-</svg>
+              </div>
 
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Research" : "Investigación"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "Through stakeholder discussions, workflow analysis, and exploration of developer tools, I identified opportunities to simplify complex processes and reduce manual effort. A key consideration was ensuring that users could easily understand the platform's capabilities while maintaining trust in AI-generated content."
-                        : "A través de debates con partes interesadas, análisis de flujos de trabajo y exploración de herramientas para desarrolladores, identifiqué oportunidades para simplificar procesos complejos y reducir el esfuerzo manual. Una consideración clave fue garantizar que los usuarios pudieran comprender fácilmente las capacidades de la plataforma mientras mantenían la confianza en el contenido generado por IA."}
-                    </p>
-                  </div>
+              {/*CARD Container */}
+              <div className=" hidden sm:flex flex-col sm:flex-row gap-5 justify-between z-10">    
+                
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Product analysis" : "Análisis de producto"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Understanding the product's purpose, core capabilities, and the needs it was designed to address."
+                          : "Comprender el propósito del producto, sus capacidades fundamentales y las necesidades que fue diseñado para atender."}
+                      </p>
+                    </div>
                 </div>
-                <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42] tracking-[-0.54px]">
-                  <strong>{lang === "en" ? "The solution focused " : "La solución se centró "}</strong>
-                  {lang === "en"
-                    ? "on creating a clear information architecture, intuitive user flows, and a streamlined experience that guides users from repository connection to documentation generation with minimal complexity."
-                    : "en crear una arquitectura de información clara, flujos de usuario intuitivos y una experiencia optimizada que guíe a los usuarios desde la conexión del repositorio hasta la generación de documentación con mínima complejidad."}
-                </p>
+
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Visual foundation" : "Base visual"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Defining the visual identity, design language, and reusable UI patterns to establish a consistent product experience."
+                          : "Definir la identidad visual, el lenguaje de diseño y los patrones de interfaz reutilizables para establecer una experiencia de producto coherente."}
+                      </p>
+                    </div>
+                </div>
+
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Platform design" : "Diseño de plataformas"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Translating the product definition and visual system into screens, navigation, and interactive experiences using Figma Make."
+                          : "Traducir la definición del producto y el sistema visual a pantallas, navegación y experiencias interactivas mediante Figma Make."}
+                      </p>
+                    </div>
+                </div>
+              </div>
+
+              {/* MOBILE */}
+              <div className="sm:hidden flex flex-col sm:flex-row gap-6 justify-between z-10">    
+                  {/*Steper Container */}
+                  <div className="sm:hidden flex flex-col z-10 h-[15px]">    
+                    {/* Line */}   
+                    <div className="h-[2px] w-full relative">
+                        <img className="inset-0 max-w-none object-cover size-full" src={svgLineStep}/>
+                    </div>
+                    {/* Steps */}
+                    <div className="-top-5 relative flex flex-row justify-between z-10 mx-[160px]">
+                      {/* Step */} 
+                      <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                      1
+                      </p>
+                  </div>
+                  </div>
+
+                  {/* CARD */}
+                  <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                          {lang === "en" ? "Product analysis" : "Análisis de producto"}
+                        </p>
+                        <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                          {lang === "en"
+                            ? "Understanding the product's purpose, core capabilities, and the needs it was designed to address."
+                            : "Comprender el propósito del producto, sus capacidades fundamentales y las necesidades que fue diseñado para atender."}
+                        </p>
+                      </div>
+                  </div>
+                  
+                  {/*Steper Container */}
+                  <div className="sm:hidden flex flex-col z-10 h-[15px]">    
+                    {/* Line */}   
+                    <div className="h-[2px] w-full relative">
+                        <img className="inset-0 max-w-none object-cover size-full" src={svgLineStep}/>
+                    </div>
+                    {/* Steps */}
+                    <div className="-top-5 relative flex flex-row justify-between z-10 mx-[160px]">
+                      {/* Step */} 
+                      <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                      2
+                      </p>
+                  </div>
+                  </div>
+                  
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Visual foundation" : "Base visual"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Defining the visual identity, design language, and reusable UI patterns to establish a consistent product experience."
+                          : "Definir la identidad visual, el lenguaje de diseño y los patrones de interfaz reutilizables para establecer una experiencia de producto coherente."}
+                      </p>
+                    </div>
+                </div>
+
+                  {/*Steper Container */}
+                  <div className="sm:hidden flex flex-col z-10 h-[15px]">    
+                    {/* Line */}   
+                    <div className="h-[2px] w-full relative">
+                        <img className="inset-0 max-w-none object-cover size-full" src={svgLineStep}/>
+                    </div>
+                    {/* Steps */}
+                    <div className="-top-5 relative flex flex-row justify-between z-10 mx-[160px]">
+                      {/* Step */} 
+                      <p className="bg-[#BEA4EA] text-[#171C39] font-bold px-[16px] py-[8px] rounded-[64px]">
+                      3
+                      </p>
+                  </div>
+                  </div>
+
+                  {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Platform design" : "Diseño de plataformas"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Translating the product definition and visual system into screens, navigation, and interactive experiences using Figma Make."
+                          : "Traducir la definición del producto y el sistema visual a pantallas, navegación y experiencias interactivas mediante Figma Make."}
+                      </p>
+                    </div>
+                </div>
+
+              </div>
+
               </>
             )}
 
             {/* ── AI DOC OUTCOME & LEARNINGS ── */}
             {activeProject === "ai-doc" && activeTab === "outcome" && (
               <>
-                <div className="flex flex-col gap-3">
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8] whitespace-nowrap">
-                    {lang === "en" ? "Outcome & Learnings" : "Resultados y Aprendizajes"}
-                  </p>
-                  <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42] max-w-[700px]">
-                    {lang === "en"
-                      ? "The resulting experience provided a clear and structured approach to AI-assisted documentation, helping users understand the platform's value and integrate it into their existing development processes."
-                      : "La experiencia resultante proporcionó un enfoque claro y estructurado para la documentación asistida por IA, ayudando a los usuarios a comprender el valor de la plataforma e integrarla en sus procesos de desarrollo existentes."}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Outcome" : "Resultado"}</p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                    {lang === "en"
-                      ? "This project reinforced the importance of designing AI-powered products around user trust and transparency. While automation can significantly reduce manual effort, users still need visibility into how information is generated and confidence in the output they receive."
-                      : "Este proyecto reforzó la importancia de diseñar productos impulsados por IA en torno a la confianza y la transparencia del usuario. Si bien la automatización puede reducir significativamente el esfuerzo manual, los usuarios aún necesitan visibilidad sobre cómo se genera la información y confianza en el resultado que reciben."}
+              {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg4} >
+              </img>
+
+                
+                <div className="flex flex-col gap-3 z-10">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    04 / Outcome & Learnings
+                    </p>
+                  {/* Info */} 
+                  <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9] max-w-[570px]">
+                    {lang === "en" ? "The final product in action" : "El producto final en acción"}
                   </p>
                 </div>
-                <div className="flex flex-col gap-3">
-                  <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Learnings" : "Aprendizajes"}</p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                    {lang === "en"
-                      ? "Working on this product also highlighted the importance of balancing technical complexity with simplicity, ensuring that advanced capabilities remain accessible through an intuitive and user-centered experience."
-                      : "Trabajar en este producto también destacó la importancia de equilibrar la complejidad técnica con la simplicidad, garantizando que las capacidades avanzadas sigan siendo accesibles a través de una experiencia intuitiva y centrada en el usuario."}
-                  </p>
-                </div>
-                <div className="flex justify-end">
-                  <a
-                    href="https://dox.xid.xyz/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-8 py-4 rounded-[26px] border border-[rgba(87,49,237,0.18)] bg-[rgba(87,49,237,0.03)] hover:bg-[rgba(87,49,237,0.10)] transition-colors"
-                  >
-                    <span className="text-[#5731ed] text-[14px] font-semibold tracking-[-0.14px] whitespace-nowrap">
-                      {lang === "en" ? "View Project" : "Ver Proyecto"}
-                    </span>
-                    <div className="size-[24px] rotate-90">
-                      <ArrowIcon color="#5731ED" />
+
+                <div className=" flex flex-col sm:flex-row items-center gap-6 z-10">
+                  <div className=" flex flex-col gap-6 z-10">
+                    {/* CARD */}
+                    <div className="flex flex-row items-center gap-6 sm:gap-5 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] lg:w-[450px] md:w-[300px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[40px] relative">
+                        <img className="absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">
+                          {lang === "en" ? "Key learnings" : "Aprendizajes clave"}
+                          </p>
+                        <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                          {lang === "en"
+                            ? "Designing AI-powered products requires balancing automation with clarity and user trust. "
+                            : "El diseño de productos basados ​​en IA requiere equilibrar la automatización con la claridad y la confianza del usuario."}
+                        </p>
+                      </div>
+
                     </div>
-                  </a>
+                    {/* CARD */}
+                    <div className="flex flex-row items-center gap-6 sm:gap-7 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] lg:w-[450px] md:w-[300px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[25px] relative">
+                        <img className="h-[22px] w-[22px] absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">
+                          {lang === "en" ? "The outcome" : "El resultado"}
+                          </p>
+                        <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                          {lang === "en"
+                            ? "The final product brings documentation workflows into a centralized experience, combining AI-assisted generation, structured content, and accessible navigation."
+                            : "El producto final integra los flujos de trabajo de documentación en una experiencia centralizada, combinando la generación asistida por IA, el contenido estructurado y una navegación accesible."}
+                        </p>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  {/* CARD*/}
+                  <div className="relative h-[200px] w-full sm:h-[350px] sm:w-[620px] bg-cover bg-center bg-no-repeat ursor-pointer rounded-[18px]" 
+                    style={{ backgroundImage: `url(${ProtoDOX})` }}>
+                    {/* BUTTON*/} 
+                    <button class="absolute bottom-3 right-3 flex items-center rounded-[24px] px-6 md:px-6 py-3 md:py-3 gap-2 cursor-pointer bg-[#5731ED] mt-3 border-none hover:opacity-70 transition-opacity">
+                      <span class="font-semibold text-[#FFFFFF] text-[14px] tracking-[-0.14px]">
+                        <a href="https://dox.xid.xyz/" target="_blank" rel="noopener noreferrer"> {tx.protoBut} </a>
+                      </span>
+                      <div class="size-[24px] rotate-90">
+                        <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                          <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+
                 </div>
+
+                
+
               </>
             )}
 
