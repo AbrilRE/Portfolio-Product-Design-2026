@@ -95,6 +95,7 @@ import svgBehance from "../imports/Icons/Behance.svg";
 import svgDropdown from "../imports/Icons/Dropdown.svg";
 import svgSparkle2 from "../imports/svg/sparkle.svg";
 import svgLineStep from "../imports/svg/Linestep.svg";
+import svgFlow from "../imports/svg/Flow.svg";
 
 // ─── Translations ────────────────────────────────────────────────────────────
 const t = {
@@ -1562,68 +1563,60 @@ export default function App() {
                       </div>
                     </button>
                   </div>
-
                 </div>
-
-                
-
               </>
             )}
 
             {/* ── DESIGN SYSTEM OVERVIEW ── */}
             {activeProject === "design-system" && activeTab === "overview" && (
               <>
-                <img
-                  src={imgOverviewDs}
-                  alt=""
-                  className="absolute bottom-0 sm:bottom-auto top-auto sm:top-0 right-0 h-full w-auto max-w-[60%] sm:max-w-[28%] object-contain object-right-bottom sm:object-right-top pointer-events-none"
-                />
-                <div className="flex flex-col gap-3">
-                  <div className="self-start bg-[rgba(87,49,237,0.05)] px-[10px] py-[4px] rounded-[54px]">
-                    <span className="font-semibold text-[#4425d5] text-[12px] md:text-[14px] tracking-[-0.7px] opacity-80">
+              {/* Background */}
+              <img class="absolute top-0 right-0 w-full h-full pointer-events-none z-0" src={SelectProBgDS} >
+              </img>
+
+              {/* MOBILE Background */}
+              <img class="sm:hidden top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBgDSMobile} >
+              </img>
+                
+                <div className="flex flex-col gap-3 z-10">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    01 / Overview
+                    </p>
+                  {/* Pïll */} 
+                  <div className="self-start bg-[#BEA4EA]/10 px-[10px] py-[4px] rounded-[54px]">
+                    <span className="font-semibold text-[#BEA4EA] text-[12px] md:text-[14px] tracking-[-0.7px] opacity-80">
                       {lang === "en" ? "DESIGN SYSTEM" : "SISTEMA DE DISEÑO"}
                     </span>
                   </div>
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8] max-w-[600px]">
-                    {lang === "en"
-                      ? "Building a scalable foundation for consistent product experiences"
-                      : "Construyendo una base escalable para experiencias de producto consistentes"}
+                  {/* Info */} 
+                  <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9] max-w-[570px]">
+                    {lang === "en" ? "Building a scalable foundation for consistent product experiences." : "Construir una base escalable para lograr experiencias de producto coherentes."}
                   </p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px] max-w-[600px]">
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] max-w-[570px]">
                     {lang === "en"
-                      ? "A flexible design system created to accelerate product evolution, improve consistency, and streamline collaboration between design and development."
-                      : "Un sistema de diseño flexible creado para acelerar la evolución del producto, mejorar la consistencia y agilizar la colaboración entre diseño y desarrollo."}
+                      ? "A configurable design system built to accelerate product development, maintain visual consistency, and improve collaboration between design and engineering teams."
+                      : "Un sistema de diseño configurable, creado para acelerar el desarrollo de productos, mantener la coherencia visual y mejorar la colaboración entre los equipos de diseño y de ingeniería."}
                   </p>
+
                 </div>
-                <div className="flex flex-col sm:flex-row justify-between items-start gap-6 sm:gap-0">
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{lang === "en" ? "The challenge" : "El desafío"}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">
+
+                {/* CARD */}
+                <div className="lg:bottom-15 md:bottom-8 bottom-8 absolute flex flex-row items-center gap-5 sm:gap-7 z-10 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] w-[365px]">
+                   {/* Sparkle */}   
+                  <div className="h-[25px] w-[25px] relative">
+                    <img className="h-[25px] w-[25px] absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                  </div>
+                    {/* Info */}   
+                  <div className="flex flex-col">
+                    <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">{lang === "en" ? "Design Goal" : "Objetivo de diseño"}</p>
+                    <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
                       {lang === "en"
-                        ? "As products grow, maintaining consistency across screens, flows, and teams becomes increasingly difficult. Updating interfaces manually is time-consuming and often leads to design inconsistencies."
-                        : "A medida que los productos crecen, mantener la consistencia entre pantallas, flujos y equipos se vuelve cada vez más difícil. Actualizar interfaces manualmente consume tiempo y frecuentemente genera inconsistencias."}
+                        ? "Create a reusable foundation that simplifies future projects while supporting flexible, consistent, and scalable interfaces."
+                        : "Crea una base reutilizable que simplifique proyectos futuros, al tiempo que favorece interfaces flexibles, coherentes y escalables."}
                     </p>
                   </div>
-                  <svg className="hidden sm:block shrink-0 mx-6" width="1" height="150" viewBox="0 0 1 150" fill="none" xmlns="http://www.w3.org/2000/svg"><path></path><path d="M0.5 0V115.098" stroke="#EFEEF3"/></svg>
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{lang === "en" ? "My Role" : "Mi Rol"}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">
-                      {lang === "en"
-                        ? "I defined the system architecture, component structure, token strategy, documentation approach, and visual foundations."
-                        : "Definí la arquitectura del sistema, la estructura de componentes, la estrategia de tokens, el enfoque de documentación y los fundamentos visuales."}
-                    </p>
-                  </div>
-                  <svg className="hidden sm:block shrink-0 mx-6" width="1" height="116" viewBox="0 0 1 116" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.5 0V115.098" stroke="#EFEEF3"/>
-                  </svg>
-                  <div className="flex flex-col gap-4 flex-1">
-                    <p className="font-semibold text-[16px] text-black tracking-[-0.8px] opacity-80">{lang === "en" ? "The Goal" : "El Objetivo"}</p>
-                    <p className="text-[#504e51] text-[14px] leading-[1.42] tracking-[-0.42px]">
-                      {lang === "en"
-                        ? "Reduce design and maintenance effort while enabling scalable product growth through reusable and adaptable components."
-                        : "Reducir el esfuerzo de diseño y mantenimiento mientras se habilita el crecimiento escalable del producto mediante componentes reutilizables y adaptables."}
-                    </p>
-                  </div>
+
                 </div>
               </>
             )}
@@ -1631,118 +1624,253 @@ export default function App() {
             {/* ── DESIGN SYSTEM CONTEXT & CHALLENGE ── */}
             {activeProject === "design-system" && activeTab === "context" && (
               <>
-                <div className="flex flex-col gap-3">
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8] max-w-[700px]">
-                    {lang === "en"
-                      ? "As products evolve, new features, workflows, and requirements are constantly introduced."
-                      : "A medida que los productos evolucionan, se introducen constantemente nuevas funcionalidades, flujos y requisitos."}
-                  </p>
-                  <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42]">
-                    {lang === "en"
-                      ? "Without a shared design foundation, interfaces become inconsistent, design updates require repetitive work, and collaboration between teams becomes less efficient."
-                      : "Sin una base de diseño compartida, las interfaces se vuelven inconsistentes, las actualizaciones requieren trabajo repetitivo y la colaboración entre equipos se vuelve menos eficiente."}
-                  </p>
-                </div>
-                <div className="flex flex-row justify-between items-start">
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Context" : "Contexto"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "Throughout multiple enterprise projects, I observed recurring challenges related to maintaining visual consistency, scaling interfaces, and implementing design changes across large product ecosystems."
-                        : "A lo largo de múltiples proyectos empresariales, observé desafíos recurrentes relacionados con mantener la consistencia visual, escalar interfaces e implementar cambios de diseño en grandes ecosistemas de producto."}
-                    </p>
-                  </div>
-                  <svg className="shrink-0 mx-6" width="1" height="150" viewBox="0 0 1 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.5 0V149.333" stroke="#EFEEF3"/>
-</svg>
+              {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg2} >
+              </img>
 
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Challenge" : "Desafío"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "The challenge was to create a design system capable of providing reusable components, clear design rules, and scalable foundations that could support different themes, screen sizes, and evolving business requirements without increasing design complexity."
-                        : "El desafío era crear un sistema de diseño capaz de proporcionar componentes reutilizables, reglas de diseño claras y bases escalables que pudieran soportar diferentes temas, tamaños de pantalla y requisitos de negocio en evolución sin aumentar la complejidad del diseño."}
-                    </p>
+              <div className="flex flex-col gap-3 z-10 sm:w-[1105px]">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    02 /  Context & Challenge
+                  </p>
+                  {/* Info */} 
+                 <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9]">
+                    {lang === "en" ? "Starting every project from scratch slows down design and creates room for inconsistencies." : "Comenzar cada proyecto desde cero ralentiza el diseño y da lugar a inconsistencias."}
+                  </p>
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] ">
+                    {lang === "en"
+                      ? "New products often require similar interface foundations, from typography and color systems to components and interaction patterns. Rebuilding these elements for every project increases repetitive work and maintenance."
+                      : "Los nuevos productos suelen requerir bases de interfaz similares, desde tipografía y sistemas de color hasta componentes y patrones de interacción. Recrear estos elementos para cada proyecto aumenta el trabajo repetitivo y las tareas de mantenimiento."}
+                  </p>
+              </div>
+
+              {/* Container */}
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-center justify-center z-10">
+
+                 {/* CARD */}
+                <div className="flex flex-col gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px] sm:w-[450px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Reusable foundation" : "Base reutilizable"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "A Design system blueprint with a clear component hierarchy, reusable foundations, and flexible variables that could be adapted to different products without rebuilding the structure from scratch."
+                          : "Un esquema de sistema de diseño con una jerarquía de componentes clara, fundamentos reutilizables y variables flexibles que pudieran adaptarse a distintos productos sin necesidad de reconstruir la estructura desde cero."}
+                      </p>
+                    </div>
+                </div>
+
+                {/* ARROW FLOW*/}
+                <div class="rotate-90 sm:rotate-0">
+                  <div className="h-[177px] w-[177px] relative">
+                    <img alt="" className="absolute inset-0 max-w-none object-cover size-full" src={svgFlow} />
                   </div>
                 </div>
+
+                {/* Container */}
+                <div className="flex flex-row sm:flex-col gap-5 items-center sm:w-[150px] z-10">    
+                  
+                  {/* CARD */}
+                  <div className="flex flex-col items-center gap-6 sm:gap-5 z-10 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] sm:w-[150px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[25px] relative">
+                        <img className="absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#FFFFFF] tracking-[-0.8px]">
+                          {lang === "en" ? "Product 01" : "Producto 01"}
+                        </p>
+                      </div>
+                  </div>
+
+                  {/* CARD */}
+                  <div className="flex flex-col items-center gap-6 sm:gap-5 z-10 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] sm:w-[150px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[25px] relative">
+                        <img className="absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#FFFFFF] tracking-[-0.8px]">
+                          {lang === "en" ? "Product 02" : "Producto 02"}
+                        </p>
+                      </div>
+                  </div>
+
+                </div>
+
+              </div>
               </>
             )}
 
             {/* ── DESIGN SYSTEM PROCESS ── */}
             {activeProject === "design-system" && activeTab === "process" && (
-              <>
-                <div>
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[54px] md:text-[60px] lg:text-[72px] text-black tracking-[-1.08px] leading-[0.8]">
-                    {lang === "en" ? "Process" : "Proceso"}
-                  </p>
-                </div>
-                <div className="flex flex-row justify-between items-start">
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Beginning" : "Inicio"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "The process started by identifying recurring UI patterns and establishing the visual principles that would guide the product experience."
-                        : "El proceso comenzó identificando patrones de UI recurrentes y estableciendo los principios visuales que guiarían la experiencia del producto."}
-                    </p>
-                  </div>
-                  <svg className="shrink-0 mx-6" width="1" height="127" viewBox="0 0 1 127" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.5 0V126.441" stroke="#EFEEF3"/>
-</svg>
+               <>
+                {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg3} >
+              </img>
 
-                  <div className="flex flex-col gap-3">
-                    <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Research" : "Investigación"}</p>
-                    <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                      {lang === "en"
-                        ? "After defining the interface foundations, I created a scalable component architecture based on reusable building blocks. Each component was designed with flexibility in mind, allowing future adaptations such as theme variations, responsive layouts, and additional product requirements."
-                        : "Tras definir los fundamentos de la interfaz, creé una arquitectura de componentes escalable basada en bloques de construcción reutilizables. Cada componente fue diseñado con flexibilidad, permitiendo adaptaciones futuras como variaciones de tema, diseños responsivos y requisitos adicionales."}
-                    </p>
-                  </div>
+              <div className="flex flex-col gap-3 z-10 sm:w-[905px]">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    03 /  Process
+                  </p>
+                  {/* Info */} 
+                 <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9]">
+                    {lang === "en" ? "From foundations to reusable components." : "Desde los fundamentos hasta los componentes reutilizables."}
+                  </p>
+                  <p className="text-[#FFFFFF]/80 text-[14px] md:text-[16px] leading-[1.42] ">
+                    {lang === "en"
+                      ? "A structured and configurable system makes it easier to adapt components, maintain consistency, and support future product requirements."
+                      : "Un sistema estructurado y configurable facilita la adaptación de componentes, el mantenimiento de la coherencia y el soporte a los requisitos futuros del producto."}
+                  </p>
+              </div>
+
+              {/*CARD Container */}
+              <div className=" hidden sm:flex flex-col sm:flex-row gap-5 justify-between z-10">    
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? (<>Design <br />foundations</>) : "Fundamentos del diseño"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Defined the core visual foundations, color, typography, spacing, and naming conventions to establish a consistent design language."
+                          : "Se definieron los fundamentos visuales clave (color, tipografía, espaciado y convenciones de nomenclatura) para establecer un lenguaje de diseño coherente."}
+                      </p>
+                    </div>
                 </div>
-                <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42] tracking-[-0.54px]">
-                  <strong>{lang === "en" ? "To improve collaboration across teams" : "Para mejorar la colaboración entre equipos"}</strong>
-                  {lang === "en"
-                    ? ", I structured the system with clear naming conventions, component hierarchy and documentation standards that could be easily understood and adopted by both designers and developers."
-                    : ", estructuré el sistema con convenciones de nomenclatura claras, jerarquía de componentes y estándares de documentación que pudieran ser fácilmente comprendidos y adoptados tanto por diseñadores como por desarrolladores."}
-                </p>
+
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? (<>Component <br />architecture</>) : "Arquitectura de componentes"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Structured the system following Atomic Design principles, organizing components into a clear hierarchy of reusable elements and patterns."
+                          : "Se estructuró el sistema siguiendo los principios de Atomic Design, organizando los componentes en una jerarquía clara de elementos y patrones reutilizables."}
+                      </p>
+                    </div>
+                </div>
+
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? (<>Variants &<br />states</>) : "Variantes y estados"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Defined component variations, interaction states, and responsive behaviors to ensure consistent implementation."
+                          : "Se definieron variaciones de componentes, estados de interacción y comportamientos adaptativos para garantizar una implementación coherente."}
+                      </p>
+                    </div>
+                </div>
+
+                {/* CARD */}
+                <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
+                      {/* Info */}   
+                    <div className="flex flex-col">
+                      <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px] pb-2">
+                        {lang === "en" ? "Documentation & Variables" : "Documentación y variables"}
+                      </p>
+                      <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                        {lang === "en"
+                          ? "Configured Figma Variables to support flexible customization,  version management, and easier collaboration with developers."
+                          : "Se configuraron variables en Figma para facilitar una personalización flexible, la gestión de versiones y una colaboración más sencilla con los desarrolladores."}
+                      </p>
+                    </div>
+                </div>
+              </div>
+
               </>
             )}
 
             {/* ── DESIGN SYSTEM OUTCOME & LEARNINGS ── */}
             {activeProject === "design-system" && activeTab === "outcome" && (
               <>
-                <div className="flex flex-col gap-3">
-                  <p className="font-['Cormorant_Garamond',serif] font-bold text-[36px] md:text-[48px] lg:text-[54px] text-black tracking-[-1.08px] leading-[0.8]">
-                    {lang === "en" ? "Outcome & Learnings" : "Resultados y Aprendizajes"}
-                  </p>
-                  <p className="text-[#4425d5] text-[16px] md:text-[18px] leading-[1.42] max-w-[700px]">
-                    {lang === "en"
-                      ? "The result was a scalable design system that centralized product standards, reduced repetitive design work, and improved consistency across interfaces."
-                      : "El resultado fue un sistema de diseño escalable que centralizó los estándares del producto, redujo el trabajo de diseño repetitivo y mejoró la consistencia entre interfaces."}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Outcome" : "Resultado"}</p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                    {lang === "en"
-                      ? "By leveraging reusable components and shared design foundations, product updates became faster, more efficient, and easier to maintain as the platform evolved."
-                      : "Aprovechando los componentes reutilizables y las bases de diseño compartidas, las actualizaciones del producto se volvieron más rápidas, eficientes y fáciles de mantener a medida que la plataforma evolucionaba."}
+              {/* Background */}
+              <img class="top-0 right-0 absolute w-full h-full pointer-events-none z-0" src={SelectProBg4} >
+              </img>
+
+                <div className="flex flex-col gap-3 z-10">
+                  {/* Step */} 
+                  <p className="text-[#FFFFFF] text-[12px] md:text-[14px] leading-[1.42] max-w-[570px]"> 
+                    04 / Outcome & Learnings
+                    </p>
+                  {/* Info */} 
+                  <p className="text-[#FFFFFF] font-semibold text-[24px] md:text-[32px] lg:text-[40px] tracking-[-1.08px] leading-[0.9] max-w-[570px]">
+                    {lang === "en" ? "The final product in action" : "El producto final en acción"}
                   </p>
                 </div>
-                <div className="flex flex-col gap-3">
-                  <p className="font-semibold text-[18px] text-black">{lang === "en" ? "Learnings" : "Aprendizajes"}</p>
-                  <p className="text-[#504e51] text-[14px] md:text-[16px] leading-[1.42] tracking-[-0.48px]">
-                    {lang === "en"
-                      ? "Creating this system reinforced the idea that design systems are not simply UI libraries: they are operational tools that enable product scalability. A well-structured design system improves alignment across teams, accelerates decision-making, and helps maintain a consistent user experience as products continue to grow and change."
-                      : "Crear este sistema reforzó la idea de que los sistemas de diseño no son simples bibliotecas de UI: son herramientas operativas que habilitan la escalabilidad del producto. Un sistema bien estructurado mejora la alineación entre equipos, acelera la toma de decisiones y ayuda a mantener una experiencia de usuario consistente."}
-                  </p>
-                </div>
-                <div className="flex justify-end">
-                  <a href="https://www.figma.com/design/cTPOMoYpaNeK6h6hw8DKV1/Design-system--Hotel-Management-?node-id=55-1260&t=V6PqvJQkMzhSbdr4-1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-8 py-4 rounded-[26px] border border-[rgba(87,49,237,0.18)] bg-[rgba(87,49,237,0.03)] hover:bg-[rgba(87,49,237,0.10)] transition-colors">
-                    <span className="text-[#5731ed] text-[14px] font-semibold tracking-[-0.14px] whitespace-nowrap">
-                      {lang === "en" ? "View System" : "Ver Sistema"}
-                    </span>
-                    <div className="size-[24px] rotate-90"><ArrowIcon color="#5731ED" /></div>
-                  </a>
+
+                <div className=" flex flex-col sm:flex-row items-center gap-6 z-10">
+                  <div className=" flex flex-col gap-6 z-10">
+                    {/* CARD */}
+                    <div className="flex flex-row items-center gap-6 sm:gap-5 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] lg:w-[450px] md:w-[300px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[40px] relative">
+                        <img className="absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">
+                          {lang === "en" ? "Key learnings" : "Aprendizajes clave"}
+                          </p>
+                        <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                          {lang === "en"
+                            ? "Well-organized components, and defined states help designers work efficiently and give developers a reliable reference."
+                            : "Los componentes bien organizados y los estados definidos ayudan a los diseñadores a trabajar de manera eficiente y ofrecen a los desarrolladores una referencia fiable."}
+                        </p>
+                      </div>
+
+                    </div>
+
+                    {/* CARD */}
+                    <div className="flex flex-row items-center gap-6 sm:gap-7 bg-[#FFFFFF]/5 p-[16px] rounded-[18px] lg:w-[450px] md:w-[300px]">
+                      {/* Sparkle */}   
+                      <div className="h-[25px] w-[25px] relative">
+                        <img className="h-[22px] w-[22px] absolute inset-0 max-w-none object-cover size-full" src={svgSparkle2}/>
+                      </div>
+                        {/* Info */}   
+                      <div className="flex flex-col">
+                        <p className="font-semibold text-[18px] text-[#BEA4EA] tracking-[-0.8px]">
+                          {lang === "en" ? "The outcome" : "El resultado"}
+                          </p>
+                        <p className="text-[#FFFFFF]/80 text-[16px] leading-[1.42] tracking-[-0.42px]">
+                          {lang === "en"
+                            ? "The system established a configurable structure of reusable components, variables, and design rules, making it easier to adapt interfaces while maintaining consistency across products."
+                            : "El sistema estableció una estructura configurable de componentes reutilizables, variables y reglas de diseño, lo que facilita la adaptación de las interfaces a la vez que se mantiene la coherencia entre los productos."}
+                        </p>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  {/* CARD*/}
+                  <div className="relative h-[200px] w-full sm:h-[350px] sm:w-[620px] bg-cover bg-center bg-no-repeat ursor-pointer rounded-[18px]" 
+                    style={{ backgroundImage: `url(${ProtoDS})` }}>
+                    {/* BUTTON*/} 
+                    <button class="absolute bottom-3 right-3 flex items-center rounded-[24px] px-6 md:px-6 py-3 md:py-3 gap-2 cursor-pointer bg-[#5731ED] mt-3 border-none hover:opacity-70 transition-opacity">
+                      <span class="font-semibold text-[#FFFFFF] text-[14px] tracking-[-0.14px]">
+                        <a href="https://dox.xid.xyz/" target="_blank" rel="noopener noreferrer"> {tx.protoBut} </a>
+                      </span>
+                      <div class="size-[24px] rotate-90">
+                        <svg class="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
+                          <path d="M8.53 10.53C8.46134 10.6037 8.37854 10.6628 8.28654 10.7038C8.19454 10.7448 8.09523 10.7668 7.99452 10.7686C7.89382 10.7704 7.79379 10.7518 7.7004 10.7141C7.60701 10.6764 7.52218 10.6203 7.45096 10.549C7.37974 10.4778 7.3236 10.393 7.28588 10.2996C7.24816 10.2062 7.22963 10.1062 7.23141 10.0055C7.23319 9.90478 7.25523 9.80546 7.29622 9.71346C7.33721 9.62146 7.39631 9.53866 7.47 9.47L11.47 5.47C11.6106 5.32955 11.8012 5.25066 12 5.25066C12.1988 5.25066 12.3894 5.32955 12.53 5.47L16.53 9.47C16.6037 9.53866 16.6628 9.62146 16.7038 9.71346C16.7448 9.80546 16.7668 9.90478 16.7686 10.0055C16.7704 10.1062 16.7518 10.2062 16.7141 10.2996C16.6764 10.393 16.6203 10.4778 16.549 10.549C16.4778 10.6203 16.393 10.6764 16.2996 10.7141C16.2062 10.7518 16.1062 10.7704 16.0055 10.7686C15.9048 10.7668 15.8055 10.7448 15.7135 10.7038C15.6215 10.6628 15.5387 10.6037 15.47 10.53L12.75 7.81V17.5C12.75 17.6989 12.671 17.8897 12.5303 18.0303C12.3897 18.171 12.1989 18.25 12 18.25C11.8011 18.25 11.6103 18.171 11.4697 18.0303C11.329 17.8897 11.25 17.6989 11.25 17.5V7.81L8.53 10.53Z" fill="#FFFFFF"></path>
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
                 </div>
               </>
             )}
