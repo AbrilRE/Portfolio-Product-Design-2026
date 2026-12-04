@@ -1730,7 +1730,7 @@ export default function App() {
               </div>
 
               {/*CARD Container */}
-              <div className=" hidden sm:flex flex-col sm:flex-row gap-5 justify-between z-10">    
+              <div className="flex flex-col sm:flex-row gap-5 justify-between z-10">    
                 {/* CARD */}
                 <div className="flex flex-col w-full gap-6 sm:gap-5  bg-[#FFFFFF]/5 p-[16px] rounded-[18px]">
                       {/* Info */}   
